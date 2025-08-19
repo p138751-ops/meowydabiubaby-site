@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>亲爱的豪豪宝贝 💖</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background-color: pink;
+      background-image: url("couple.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: black;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .message-container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .message-container h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .message-container p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .us-photo {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .btn-play {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 18px;
+      background-color: #ffb6c1;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .heart {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      color: #ff69b4;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message-container">
+    <h1>亲爱的豪豪宝贝 💖</h1>
+    <p>
+      跟你在一起，<br>
+      是世界上最幸福的事。<br><br>
+      谢谢你一直陪在我身边，<br>
+      你的陪伴，是我永远的依靠。<br><br>
+      你是我最温暖的存在，<br>
+      谢谢宝贝。<br><br>
+      我爱你 喵 ~ ❤️<br><br>
+      —— 你的雯雯
+    </p>
+    <img src="our-photo.jpg" alt="我们的合照" class="us-photo">
+    <br>
+    <button class="btn-play" onclick="playMusic()">播放音乐 🎵</button>
+  </div>
+
+  <audio id="bgm" preload="auto" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/08/02/audio_46369d225a.mp3" type="audio/mpeg">
+    您的浏览器不支持音频播放。
+  </audio>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById("bgm");
+      music.play().then(() => {
+        alert("🎵 音乐播放中啦~");
+      }).catch(err => {
+        alert("点击失败，请尝试再次点击~");
+        console.error(err);
+      });
+    }
+
+    // 爱心飘落动画
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.innerText = '💗';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
+
+
